@@ -11,9 +11,6 @@ export LANG=en_US.UTF-8
 # Default editor
 export EDITOR="nvim"
 
-# Appeareance
-export LS_COLORS="di=01;36:ex=01;32:"
-
 # OMZ
 DISABLE_AUTO_UPDATE="true"
 DISABLE_MAGIC_FUNCTIONS="true"
@@ -23,26 +20,6 @@ ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 # Rust
 export CARGO_HOME="$HOME/.local/share/cargo"
 export RUSTUP_HOME="$HOME/.local/share/rustup"
-
-# lesspipe
-if [[ -x "/usr/bin/lesspipe" ]]; then
-    eval "$(SHELL=/bin/sh lesspipe)"
-elif [[ -x "/usr/bin/lesspipe.sh" ]]; then
-    export LESSOPEN="|lesspipe.sh %s"
-else
-    : # do nothing
-fi
-
-# bat as man's pager
-if command -v bat &>/dev/null; then
-    export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-    export MANROFFOPT="-c"
-elif command -v batcat &>/dev/null; then
-    export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
-    export MANROFFOPT="-c"
-else
-    :
-fi
 
 # PATH
 typeset -gU path PATH # deduplicate PATH entries
